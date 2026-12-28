@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VERITAS — Scientific Evidence Lab</title>
+    <meta name="description" content="Enter a scientific claim and see how live published evidence splits, with sources, dates, citation links and limitations." />
+    <meta name="theme-color" content="#f6f3ec" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f3ec'/%3E%3Ccircle cx='27' cy='27' r='16' fill='%23fbfaf6' stroke='%231d1d1b' stroke-width='4'/%3E%3Cpath d='M19.5 19.5 L27 35 L34.5 19.5' fill='none' stroke='%23c2410c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 39 L53 53' stroke='%231d1d1b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#f6f3ec"/>
+        <circle cx="27" cy="27" r="16" fill="#fbfaf6" stroke="#1d1d1b" stroke-width="4"/>
+        <path d="M19.5 19.5 L27 35 L34.5 19.5" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M39 39 L53 53" stroke="#1d1d1b" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="VERITAS home">
+        <svg aria-hidden="true"><use href="#logo"/></svg>
+        <span class="wordmark">VERITAS</span>
+        <span class="brand__sub">Evidence Lab</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/">Search</a>
+        <a href="#/about">About</a>
+      </nav>
+    </header>
+
+    <main id="app">
+      <!-- HOME -->
+      <section id="view-home" class="view" hidden>
+        <div class="home">
+          <svg class="home__logo" role="img" aria-label="VERITAS logo"><use href="#logo"/></svg>
+          <h1 class="home__title">VERITAS</h1>
+          <p class="label">Scientific Evidence Lab</p>
+          <p class="home__lead">Type a scientific claim. VERITAS pulls the latest published studies, sorts the evidence for and against, and shows how confident you can be. It never declares a claim true or false.</p>
+          <div class="claimbox" role="search">
+            <textarea id="claim" aria-label="Scientific claim" rows="2" maxlength="300" placeholder="e.g. Vitamin D supplementation reduces depression"></textarea>
+            <button id="go" class="btn btn--accent" type="button">Weigh the evidence</button>
+          </div>
+          <div class="examples" id="examples" aria-label="Example claims"></div>
+
+          <ol class="explainer">
+            <li><span class="num">01</span><h3>Fetch</h3><p>Live queries to Europe PMC, OpenAlex and Crossref on every search.</p></li>
+            <li><span class="num">02</span><h3>Sort</h3><p>Each study is scored for relevance, stance, design, recency and citations.</p></li>
+            <li><span class="num">03</span><h3>Weigh</h3><p>See the split, the citation map, the timeline and the limitations.</p></li>
+          </ol>
+
+          <div class="recent" id="recent-wrap" hidden>
+            <p class="label">Recent searches</p>
+            <ul id="recent"></ul>
+            <button class="linkbtn" id="clear-recent" type="button">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="view-results" class="view" hidden>
+        <div class="results">
+          <aside class="sidebar">
+            <p class="label">Claim</p>
+            <p class="sidebar__claim" id="r-claim"></p>
+            <nav class="tabs" id="tabs" aria-label="Result sections"></nav>
+            <div class="sidebar__tools">
+              <button class="btn btn--ghost" id="export" type="button">Export JSON</button>
+              <button class="btn btn--ghost" id="print" type="button">Print view</button>
+            </div>
+          </aside>
+          <div class="pane">
+            <div class="terms" id="terms-wrap">
+              <p class="label">Key terms <span class="muted">· edit to re-run</span></p>
+              <div class="terms__row" id="terms"></div>
+            </div>
+            <div id="pane"></div>
+            <p class="fetched" id="fetched"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="view-about" class="view" hidden>
+        <article class="about">
+          <p class="label">About</p>
+          <h1>An open lens on published evidence</h1>
+          <p>VERITAS is a standalone research tool. It reads study records from public scholarly databases, applies transparent rules, and shows how the evidence on a claim splits. It never labels a claim true or false: published papers vary in quality, abstracts simplify, and keyword rules misread. Treat every result as a starting point for reading the studies themselves.</p>
+          <h2>Data sources</h2>
+          <ul class="plain">
+            <li><a href="https://europepmc.org" target="_blank" rel="noopener">Europe PMC</a> — life-science literature, preprints and reference lists, via its open REST API.</li>
+            <li><a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> — an open index of scholarly works, citations and references.</li>
+            <li><a href="https://www.crossref.org" target="_blank" rel="noopener">Crossref</a> — DOI metadata, used as a fallback when results are thin.</li>
+          </ul>
+          <p class="muted">All three are queried live from your browser on every search; no keys are used.</p>
+          <h2>Privacy</h2>
+          <ul class="plain">
+            <li>No accounts, no tracking, no analytics, no cookies.</li>
+            <li>Your searches go directly from your browser to the databases above.</li>
+            <li>Recent searches are kept only in this browser's local storage; clear them on the home screen.</li>
+          </ul>
+          <p><a class="btn" href="#/">Start a search</a></p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>VERITAS · Scientific Evidence Lab</span>
+      <span>Data: Europe PMC · OpenAlex · Crossref</span>
+      <a href="#/about">About &amp; privacy</a>
+    </footer>
+
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer__inner" role="dialog" aria-modal="false" aria-labelledby="drawer-title">
+        <button class="drawer__close" id="drawer-close" type="button" aria-label="Close details">×</button>
+        <div id="drawer-body"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

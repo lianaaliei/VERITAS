@@ -1,0 +1,13 @@
+{
+  "name": "VERITAS",
+  "short_name": "VERITAS",
+  "description": "Scientific Evidence Lab: see how live published evidence on a claim splits.",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "icons": [
+    { "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f3ec'/%3E%3Ccircle cx='27' cy='27' r='16' fill='%23fbfaf6' stroke='%231d1d1b' stroke-width='4'/%3E%3Cpath d='M19.5 19.5 L27 35 L34.5 19.5' fill='none' stroke='%23c2410c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 39 L53 53' stroke='%231d1d1b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
