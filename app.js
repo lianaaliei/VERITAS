@@ -439,7 +439,7 @@
       else if (!S.loading) renderResults();
       return;
     }
-    showView("home"); document.title = "VERITAS — Scientific Evidence Lab";
+    showView("home"); document.title = "VERITAS · Scientific Evidence Lab";
     renderHome();
   }
   function go(claim) {
