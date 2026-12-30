@@ -1,4 +1,4 @@
-/* VERITAS — Scientific Evidence Lab. Vanilla JS, no dependencies. */
+/* VERITAS: Scientific Evidence Lab. Vanilla JS, no dependencies. */
 (function () {
   "use strict";
 

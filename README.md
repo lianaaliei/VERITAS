@@ -1,4 +1,4 @@
-# 🔍 VERITAS
+# VERITAS
 
 **Scientific Evidence Lab: see how published research on a claim really splits.**
 
@@ -8,7 +8,7 @@ Type a scientific claim, such as *"Vitamin D supplementation reduces depression"
 
 ---
 
-## ✨ Features
+## Features
 
 - **Live evidence search.** Every search queries Europe PMC and OpenAlex in real time, with Crossref as a fallback when results are thin. No API keys needed.
 - **Evidence verdict, not a verdict on truth.** An overall lean (supporting, contradicting, divided or insufficient) with a confidence level of Low, Moderate or High.
@@ -30,7 +30,7 @@ Type a scientific claim, such as *"Vitamin D supplementation reduces depression"
 
 ---
 
-## ⚙️ How it works
+## How it works
 
 1. **Fetch.** Key terms are extracted from the claim and sent to Europe PMC and OpenAlex. Results are merged and de-duplicated by DOI and title. If fewer than 15 relevant studies remain, Crossref is queried too. Reference lists of the most-cited studies are fetched to build the evidence map.
 2. **Sort.** Each study's title and abstract are scanned for supporting and contradicting cue phrases (e.g. *"significantly reduced"* vs *"no significant"*). Negated claims flip the stance.
@@ -64,7 +64,7 @@ Type a scientific claim, such as *"Vitamin D supplementation reduces depression"
 
 ---
 
-## 🚀 Run it locally
+## Run it locally
 
 No build step and no dependencies.
 
@@ -77,7 +77,7 @@ Opening `index.html` directly also works, but the offline features need the app 
 
 ---
 
-## 🌐 Deploy for free
+## Deploy for free
 
 The app is fully static, so any static host works.
 
@@ -90,7 +90,7 @@ The app is fully static, so any static host works.
 
 ---
 
-## 🗂 Project structure
+## Project structure
 
 ```
 index.html      layout: home, results, about
@@ -105,7 +105,7 @@ sw.js           service worker (app shell cache-first, live data network-first)
 
 ---
 
-## 📚 Data sources
+## Data sources
 
 - [Europe PMC](https://europepmc.org): life-science literature, preprints and reference lists
 - [OpenAlex](https://openalex.org): open index of scholarly works and citations
